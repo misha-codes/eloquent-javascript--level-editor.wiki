@@ -3,22 +3,23 @@
 ***
 
 A level is represented by rows of inline divs (cells) inside the `#view` node,  
-it is created through the `renderView` function. Each cell has an onclick listener,  
-which alters the cell or cells' `textContent` and `backgroundColor` attributes  
-based on the current properties of the `mouseTool` object.
+it is created through the `renderView` function. Each cell has an onclick handler,  
+which passes the event object to the `tool` property of the `mouseTool` object.  
 
 ### Editing
 ***
 
 The `mouseTool` holds two properties: `tool` and `char`. The `tool` is an event  
 handler which first determines whether its associated action can be performed,  
-and if so, performs the action.
+and if so, performs the action. The `char` is a single character string  
+that determines how the targeted cell's `textContent` and `style.backgroundColor`  
+attributes should be altered.
 
 The lowest-level function responsible for editing a cell is `applyEdit`, which  
 takes a cell and a character. Whenever a user edits a cell, the tool will  
 call `applyEdit` and pass the `mouseTool`'s `char` value to it. The cell's new  
-text content will be set to the char, and its corresponding background color  
-will be looked up in the `PALETTE` constant.
+text content will be set to the char, and its corresponding color will be   
+looked up in the `PALETTE` constant and set as the cell's background color.
 
 #### Palette
 The `PALETTE` object holds every available character and associates a color  
@@ -31,10 +32,10 @@ stores an icon name which will be assigned to the tool's selection button in the
 UI.
 
 Two tools are implemented: a `brush` which simply edits a cell through `applyEdit`  
-and a `fill` tool which implements a scanline flood fill algorithm.
+and a `fill` tool which is powered by the scanline flood fill algorithm.
 
 #### Undo/Redo
-A simple array-wrapping `HistoryStack` class serves to store information about  
+A simple array-wrapping `HistoryStack` class is used to store information about  
 edited cells. Each record in the `stack` property of `HistoryStack` is an object  
 which holds an array of cells altered by an action and a character value to which  
 they should be restored.
@@ -59,7 +60,6 @@ When the `past` grows too large, older records are removed by calling the `drop`
 
 ### UI
 ***
-
 
 #### Toolbar
 Storing palette and tool values in objects, allows looping through them to easily  
@@ -119,8 +119,8 @@ newlines for copying and prevent resizing:
 .info {
   resize: none;
   white-space: pre-line;
-  color: transparent;        /* text (and cursor as well) is now hidden */
-  text-shadow: 0 0 0 white;  /* but a shadow with no offset is drawn for text*/
+  color: transparent;        /* the cursor (and the text as well) is now invisible */
+  text-shadow: 0 0 0 white;  /* but a shadow with no offset is drawn for the text*/
 }
 ```
 
