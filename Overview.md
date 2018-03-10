@@ -1,11 +1,15 @@
 
 ### Level
+***
+
 A level is represented by rows of inline divs (cells) inside the `#view` node,  
 it is created through `renderView` function. Each cell has an onclick listener,  
 which alters the cell or cells' `textContent` and `backgroundColor` attributes  
 based on the current properties of the `mouseTool` object.
 
 ### Editing
+***
+
 The `mouseTool` holds two properties: `tool` and `char`. The `tool` is an event  
 handler which first determines whether its associated action can be performed,  
 and if so, performs the action.
@@ -54,6 +58,8 @@ and their prior `textContent`.
 When the `past` grows too large, older records are removed by calling the `drop` method.
 
 ### UI
+***
+
 
 #### Toolbar
 Storing palette and tool values in objects, allows looping through them to easily  
@@ -103,7 +109,7 @@ info.textContent = 'level copied to clipboard';
 ```
 The user can then paste the string into their text editor to use with their program.
 
-### Info
+#### Info
 
 A `<textarea>` where information about actions and UI elements appears. It was  
 initially used to display the level as a string, but as seen above it no longer  
@@ -118,6 +124,6 @@ newlines for copying and prevent resizing:
 }
 ```
 
-### Icons
+#### Icons
 The icons are Google's material icons, currently displayed as an icon font and are  
 linked in the `<head>` of index.html.
