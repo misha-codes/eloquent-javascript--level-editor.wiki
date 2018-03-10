@@ -3,7 +3,7 @@
 ***
 
 A level is represented by rows of inline divs (cells) inside the `#view` node,  
-it is created through `renderView` function. Each cell has an onclick listener,  
+it is created through the `renderView` function. Each cell has an onclick listener,  
 which alters the cell or cells' `textContent` and `backgroundColor` attributes  
 based on the current properties of the `mouseTool` object.
 
