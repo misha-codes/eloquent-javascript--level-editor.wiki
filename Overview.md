@@ -2,7 +2,7 @@
 ### Level
 ***
 
-A level is represented by rows of inline divs (cells) inside the `#view` node,  
+A level is represented by rows of inline `<div>`s (cells) inside the `#view` node,  
 it is created through the `renderView` function. Each cell has an onclick handler,  
 which passes the event object to the `tool` property of the `mouseTool` object.  
 
