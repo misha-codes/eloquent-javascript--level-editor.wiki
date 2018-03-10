@@ -47,8 +47,8 @@ Every time a method which alters the stack, such as `pop` is called, a custom
 the state of undo and redo UI buttons accordingly.
 
 To simplify moving through history states there are two instances of `HistoryStack`:  
-`past` and `future`. Every time a user makes an alteration to the level, the  
-`future` stack is emptied and a history record is pushed to the `past` stack.
+`past` and `future`. Every time a user makes an alteration to the level,  
+the `future` stack is emptied and a history record is pushed to the `past` stack.
 
 When `undo` or `redo` is called, a record is popped from a corresponding stack,  
 and the cells in it are looped through and restored to the previous state by  
