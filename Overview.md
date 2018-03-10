@@ -78,7 +78,7 @@ The former will attempt to call `renderView` with the input as parameters, while
 the latter will remove the `<span>` from the document.
 
 ##### Open
-This will similarly create a `<span>` element with the dialog class, but with
+This will similarly create a `<span>` element with the dialog class, but with  
 a single `<textarea>` for user input. Clicking `dialogYes` will first determine if  
 the string can be interpreted as a grid (i.e. consists of lines of equal length),  
 then call `renderView`, with the calculated grid measurements and will loop through   
