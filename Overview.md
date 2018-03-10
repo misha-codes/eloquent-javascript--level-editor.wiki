@@ -38,7 +38,7 @@ and a `fill` tool which is powered by the scanline flood fill algorithm.
 A simple array-wrapping `HistoryStack` class is used to store information about  
 edited cells. Each record in the `stack` property of `HistoryStack` is an object  
 which holds an array of cells altered by an action and a character value to which  
-they should be restored.
+they should be restored: `{cells: [cell0, cell1, ...], char: char}`.
 
 The reason for introducing a custom class was the need to be able to allow  
 interaction between a stack and a UI element through event handling.  
@@ -52,11 +52,11 @@ the `future` stack is emptied and a history record is pushed to the `past` stack
 
 When `undo` or `redo` is called, a record is popped from a corresponding stack,  
 and the cells in it are looped through and restored to the previous state by  
-`applyEdit` using the character in the record.  
-The opposite stack receives a new record that holds the same list of cells  
-and their prior `textContent`.
+`applyEdit` using the character in the record. The opposite stack receives a  
+new record that holds the same list of cells but with the `char` value switched.
 
-When the `past` grows too large, older records are removed by calling the `drop` method.
+When the `past` stack grows too large, older records are removed by calling   
+the `drop` method.
 
 ### UI
 ***
