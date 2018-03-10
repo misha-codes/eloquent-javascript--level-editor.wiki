@@ -10,15 +10,16 @@ The `mouseTool` holds two properties: `tool` and `char`. The `tool` is an event
 handler which first determines whether its associated action can be performed,  
 and if so, performs the action.
 
-The lowest-level function responsible for editing a cell is `applyEdit`, which
-takes a cell and a character. Whenever a user edits a cell, the tool will
-call `applyEdit` and pass the `mouseTool`'s `char` value to it. The cell's new
-text content will be set to the char, and its corresponding background color   
+The lowest-level function responsible for editing a cell is `applyEdit`, which  
+takes a cell and a character. Whenever a user edits a cell, the tool will  
+call `applyEdit` and pass the `mouseTool`'s `char` value to it. The cell's new  
+text content will be set to the char, and its corresponding background color  
 will be looked up in the `PALETTE` constant.
 
 #### Palette
 The `PALETTE` object holds every available character and associates a color  
-and a short description with it, for example: `'+': {color: 'rgb(255, 100, 100)', help: 'lava'}`  
+and a short description with it, for example:  
+`'+': {color: 'rgb(255, 100, 100)', help: 'lava'}`  
 
 #### Tools
 Similarly, the `TOOLS` array holds all of the available tool functions. It also  
@@ -50,7 +51,7 @@ and the cells in it are looped through and restored to the previous state by
 The opposite stack receives a new record that holds the same list of cells  
 and their prior `textContent`.
 
-When the `past` grows too large, older records are dropped by calling the `drop` method.
+When the `past` grows too large, older records are removed by calling the `drop` method.
 
 ### UI
 
@@ -66,14 +67,14 @@ will be implemented, not to clutter the layout, undo and redo buttons are
 attached to the same node, though their function is different from that of the  
 mouse tools.
 
-Undo and redo buttons get enabled and disabled as the document tracks the `historyupdate`
-events.
+Undo and redo buttons get enabled and disabled as the document  
+tracks the `historyupdate` events.
 
 #### Menu
 
 ##### New
 Clicking this will append a `span.dialog` element to the menu,  
-containing two `<input>` fields and two buttons, `dialogYes` and `dialogNo`.
+containing two `<input>` fields and two buttons, `dialogYes` and `dialogNo`.  
 The former will attempt to call `renderView` with the input as parameters, while  
 the latter will remove the `<span>` from the document.
 
