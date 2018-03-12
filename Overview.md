@@ -43,8 +43,8 @@ they should be restored: `{cells: [cell0, cell1, ...], char: char}`.
 The reason for introducing a custom class was the need to be able to allow  
 interaction between a stack and a UI element through event handling.  
 Every time a method which alters the stack, such as `pop` is called, a custom  
-`historyupdate` event is dispatched to the `document`, which handles it and alters  
-the state of undo and redo UI buttons accordingly.
+`historyupdate` event is dispatched, and its handler alters the state of undo  
+and redo UI buttons accordingly.
 
 To simplify moving through history states there are two instances of `HistoryStack`:  
 `past` and `future`. Every time a user makes an alteration to the level,  
@@ -64,9 +64,8 @@ the `drop` method.
 #### Toolbar
 Storing palette and tool values in objects, allows looping through them to easily  
 create as many corresponding UI buttons on the fly as needed. Creation of buttons  
-is abstracted by the `createButton` function, while other UI elements are either  
-present in the initial HTML template (see index.html), or created dynamically  
-through simple DOM manipulation.
+and dialog boxes is abstracted, while other UI elements are either present in the  
+initial HTML template, or created dynamically through simple DOM manipulations.
 
 As there are only two mouse tools in this editor, and it's not likely that more  
 will be implemented, not to clutter the layout, undo and redo buttons are  
